@@ -1,0 +1,11 @@
+{
+  "name": "@briefforge/web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Web app not yet implemented'",
+    "build": "echo 'Web app not yet implemented'",
+    "lint": "echo 'Web app not yet implemented'",
+    "test": "echo 'Web app not yet implemented'"
+  }
+}
