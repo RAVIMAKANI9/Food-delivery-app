@@ -1,124 +1,130 @@
-# Food Delivery App
+# BriefForge Monorepo
 
-## 📌 Introduction
-The Food Delivery App is a modern web-based application designed to facilitate seamless food ordering and delivery services. It allows users to browse restaurants, place orders, track deliveries, and make payments online. The application ensures a smooth and intuitive experience for both customers and restaurant owners.
+A modern monorepo for BriefForge - an AI-powered project brief generation platform.
 
----
+## Structure
 
-## 🚀 Features
-- User authentication (Login/Signup)
-- Browse and search for restaurants & dishes
-- Add items to the cart and place orders
-- Live order tracking
-- Secure online payments
-- Admin dashboard for managing restaurants & orders
-
----
-
-## 🛠️ Tech Stack
-- Frontend: React.js / HTML / CSS / JavaScript
-- Backend: Node.js / Express.js
-- Database: MongoDB
-- Authentication: JWT 
-
----
-
-## 📋 Prerequisites
-Ensure you have the following installed before proceeding:
-- Node.js (v14 or later) - [Download here](https://nodejs.org/)
-- MongoDB (if running locally) - [Download here](https://www.mongodb.com/try/download/community)
-- Git - [Download here](https://git-scm.com/downloads)
-
----
-
-## ⚡ Installation Guide
-
-### 1️⃣ Clone the Repository
-```sh
-git clone https://github.com/RAVIMAKANI9/Food-delivery.git
-cd Food-delivery
+```
+.
+├── apps/
+│   ├── api/          # Node 20 + Express + TypeScript API service
+│   └── web/          # Web application (future)
+├── my-backend/       # Legacy food delivery backend
+└── frontend/         # Legacy food delivery frontend
 ```
 
-### 2️⃣ Install Dependencies
-#### Frontend
-```sh
-cd frontend
-npm install
-```
-#### Backend
-```sh
-cd my-backend
+## Getting Started
+
+### Prerequisites
+
+- Node.js >= 20.0.0
+- npm >= 10.0.0
+- MongoDB instance
+- Redis instance (Upstash or local)
+
+### Installation
+
+Install dependencies for all workspaces:
+
+```bash
 npm install
 ```
 
-### 3️⃣ Set Up Environment Variables
-Create a `.env` file in the `server` directory and add the following:
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-STRIPE_SECRET_KEY=your_stripe_api_key
+### Development
+
+Start the API server:
+
+```bash
+npm run dev
+# or specifically
+npm run dev:api
 ```
 
-### 4️⃣ Start the Application
-#### Run the Backend Server
-```sh
-cd server
-npm start
+### Workspace Commands
+
+Run commands in specific workspaces:
+
+```bash
+# Run in API workspace
+npm run <script> --workspace=apps/api
+
+# Run in Web workspace
+npm run <script> --workspace=apps/web
+
+# Run in all workspaces
+npm run <script> --workspaces
 ```
-#### Run the Frontend
-```sh
-cd client
-npm start
+
+## Apps
+
+### API (`apps/api`)
+
+Node 20 + Express + TypeScript service for BriefForge.
+
+**Features:**
+- RESTful API with TypeScript
+- MongoDB with Mongoose ODM
+- Redis integration (Upstash compatible)
+- Configurable rate limiting (5 req/min free, 50 req/min paid)
+- Environment validation with Zod
+- Structured logging with Winston
+- ESLint + Prettier for code quality
+
+**API Endpoints:**
+- `GET /api/health` - Health check
+- `POST /api/briefs` - Create brief (schedules generation)
+- `GET /api/briefs` - List briefs with pagination
+- `GET /api/briefs/:id` - Get brief details
+- `POST /api/refinements` - Create refinement request
+
+**Documentation:** See [apps/api/README.md](apps/api/README.md)
+
+### Web (`apps/web`)
+
+Web application - Coming soon
+
+## Scripts
+
+- `npm run dev` - Start API development server
+- `npm run dev:api` - Start API development server
+- `npm run dev:web` - Start web development server
+- `npm run build` - Build all workspaces
+- `npm run lint` - Lint all workspaces
+- `npm run test` - Test all workspaces
+
+## Environment Setup
+
+Each workspace requires its own environment configuration. Copy `.env.example` files and configure:
+
+```bash
+# API
+cp apps/api/.env.example apps/api/.env
 ```
 
-### 5️⃣ Open in Browser
-Visit: `http://localhost:3000`
+## Tech Stack
 
----
+### API
+- **Runtime:** Node.js 20
+- **Framework:** Express
+- **Language:** TypeScript
+- **Database:** MongoDB (Mongoose)
+- **Cache/Queue:** Redis (ioredis)
+- **Validation:** Zod
+- **Logging:** Winston
+- **Rate Limiting:** express-rate-limit + rate-limit-redis
+- **Code Quality:** ESLint + Prettier
+- **Testing:** Jest + ts-jest
 
-## 📖 API Endpoints
+## Legacy Code
 
-| Method | Endpoint | Description |
-|--------|---------|-------------|
-| POST | `/api/auth/signup` | Register a new user |
-| POST | `/api/auth/login` | Login user |
-| GET | `/api/restaurants` | Get all restaurants |
-| POST | `/api/orders` | Place an order |
-| GET | `/api/orders/:id` | Get order details |
+The `my-backend/` and `frontend/` directories contain a legacy food delivery application. These are preserved for reference but are not part of the BriefForge platform.
 
----
+## Contributing
 
-## 🛠️ Implementation Details
-### 🔹 Frontend
-- Built with React.js for a dynamic user experience.
-- Uses Redux for state management.
-- Axios for handling API calls.
+1. Ensure all tests pass: `npm run test`
+2. Ensure linting passes: `npm run lint`
+3. Ensure TypeScript compiles: `npm run build`
 
-### 🔹 Backend
-- REST API developed with Node.js & Express.js.
-- MongoDB stores user data, orders, and restaurant details.
-- JWT Authentication for security.
+## License
 
----
-
-## 📝 Contribution Guidelines
-- Fork the repository
-- Create a feature branch (`git checkout -b feature-name`)
-- Commit changes (`git commit -m "Added new feature"`)
-- Push to GitHub (`git push origin feature-name`)
-- Create a Pull Request (PR)
-
----
-
-## 📞 Contact
-For any queries, feel free to reach out:
-- Author: Makani Ravi
-- GitHub: [RAVIMAKANI9](https://github.com/RAVIMAKANI9)
-
----
-
-## ⭐ Acknowledgments
-Special thanks to contributors and open-source libraries that made this project possible!
-
-> Like the project? Give it a ⭐ on GitHub!
+Proprietary
