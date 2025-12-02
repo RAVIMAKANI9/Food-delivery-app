@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react'; 
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import { SessionProvider } from './SessionContext';
+import { BriefsProvider } from './BriefsContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Homepage from './pages/Homepage';
@@ -12,6 +14,7 @@ import AdminDashboard from './pages/Admin';
 import Signup from './pages/Signup';
 import Login from './pages/Login';
 import Profile from './pages/Profile';
+import Dashboard from './pages/Dashboard';
 import './index.css';
 
 const App = () => {
@@ -151,32 +154,37 @@ const App = () => {
         );
     
         return (
-            <Router>
-                <Routes>
-                    {/* Mainpage without navbar/footer */}
-                    <Route path="/" element={<Mainpage />} />
-                    
-                    {/* All other routes with navbar/footer */}
-                    <Route element={<LayoutWithNavFooter />}>
-                        <Route path="/homepage" element={<Homepage />} />
-                        <Route path="/menu" element={<Menu addToCart={addToCart} />} />
-                        <Route 
-                            path="/cart" 
-                            element={<Cart 
-                                cartItems={cartItems}
-                                removeFromCart={removeFromCart}
-                                updateCartQuantity={updateCartQuantity}
-                            />} 
-                        />
-                        <Route path="/payment" element={<Payment completePayment={placeOrder} />} />
-                        <Route path="/order" element={<OrderTracking />} />
-                        <Route path="/admin" element={<AdminDashboard />} />
-                        <Route path="/profile" element={<Profile />} />
-                        <Route path="/signup" element={<Signup />} />
-                        <Route path="/login" element={<Login />} />
-                    </Route>
-                </Routes>
-            </Router>
+            <SessionProvider>
+                <BriefsProvider>
+                    <Router>
+                        <Routes>
+                            {/* Mainpage without navbar/footer */}
+                            <Route path="/" element={<Mainpage />} />
+                            
+                            {/* All other routes with navbar/footer */}
+                            <Route element={<LayoutWithNavFooter />}>
+                                <Route path="/homepage" element={<Homepage />} />
+                                <Route path="/menu" element={<Menu addToCart={addToCart} />} />
+                                <Route 
+                                    path="/cart" 
+                                    element={<Cart 
+                                        cartItems={cartItems}
+                                        removeFromCart={removeFromCart}
+                                        updateCartQuantity={updateCartQuantity}
+                                    />} 
+                                />
+                                <Route path="/payment" element={<Payment completePayment={placeOrder} />} />
+                                <Route path="/order" element={<OrderTracking />} />
+                                <Route path="/admin" element={<AdminDashboard />} />
+                                <Route path="/profile" element={<Profile />} />
+                                <Route path="/signup" element={<Signup />} />
+                                <Route path="/login" element={<Login />} />
+                                <Route path="/dashboard" element={<Dashboard />} />
+                            </Route>
+                        </Routes>
+                    </Router>
+                </BriefsProvider>
+            </SessionProvider>
         );
     };
     

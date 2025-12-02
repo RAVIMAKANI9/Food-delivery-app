@@ -2,13 +2,20 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const cookieParser = require('cookie-parser');
 const userRoutes = require('./routes/userRoutes');
+const authRoutes = require('./routes/authRoutes');
+const briefRoutes = require('./routes/briefRoutes');
 
 dotenv.config();
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+    credentials: true,
+}));
 app.use(express.json());
+app.use(cookieParser());
 
 const connectDB = async () => {
     try {
@@ -26,6 +33,8 @@ const connectDB = async () => {
 connectDB();
 
 app.use('/api/users', userRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/briefs', briefRoutes);
 
 const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => {
